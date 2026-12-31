@@ -1,0 +1,1232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Isorropia Quest Engine AI project v1 (Studio 0.11)",
+  "description": "Strict AI import profile; normal legacy JSON import is unchanged.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "\\S"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 200
+    },
+    "language": {
+      "enum": [
+        "el",
+        "en"
+      ]
+    },
+    "plot": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 6000
+    },
+    "ending": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 6000
+    },
+    "adventure": {
+      "type": "boolean"
+    },
+    "cast": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cast"
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/chapter"
+      },
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "recipes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/recipe"
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "exploration": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "map": {
+          "type": "string",
+          "maxLength": 1200000,
+          "pattern": "^(?:data:image/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+)?$"
+        },
+        "heroes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "image": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1200000,
+                "pattern": "^data:image/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$"
+              }
+            },
+            "required": [
+              "name",
+              "image"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 6
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stage"
+      },
+      "minItems": 1,
+      "maxItems": 500
+    }
+  },
+  "required": [
+    "version",
+    "title",
+    "subject",
+    "language",
+    "stages"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,23}$"
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "look": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "avatar",
+            "portrait",
+            "custom"
+          ]
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 230000,
+          "pattern": "^(?:data:image/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+)?$"
+        },
+        "hairColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "shirt": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "portrait": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "skin": {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "build": {
+          "enum": [
+            "slim",
+            "medium",
+            "broad"
+          ]
+        },
+        "hair": {
+          "enum": [
+            "short",
+            "curly",
+            "long",
+            "bun",
+            "bald"
+          ]
+        },
+        "mood": {
+          "enum": [
+            "smile",
+            "thinking",
+            "surprise"
+          ]
+        },
+        "accessory": {
+          "enum": [
+            "none",
+            "glasses",
+            "hat",
+            "scarf"
+          ]
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "cast": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "look": {
+          "$ref": "#/$defs/look"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "chapter": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "visual": {
+      "type": "object",
+      "properties": {
+        "world": {
+          "enum": [
+            "coast",
+            "lab",
+            "ancient",
+            "forest",
+            "space",
+            "castle"
+          ]
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 230000,
+          "pattern": "^(?:data:image/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+)?$"
+        },
+        "actor": {
+          "$ref": "#/$defs/point"
+        },
+        "map": {
+          "$ref": "#/$defs/point"
+        },
+        "interaction": {
+          "$ref": "#/$defs/point"
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "icon": {
+                "enum": [
+                  "star",
+                  "door",
+                  "chest",
+                  "key",
+                  "book",
+                  "compass",
+                  "lamp",
+                  "crystal",
+                  "plant",
+                  "gear",
+                  "flag",
+                  "scroll"
+                ]
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "to": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 120
+              }
+            },
+            "required": [
+              "label",
+              "icon",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 10
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "route": {
+      "type": "object",
+      "properties": {
+        "after": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "need": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "reward": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "end": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "side": {
+          "type": "boolean"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 6000,
+                "pattern": "\\S"
+              },
+              "reply": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 6000
+              },
+              "to": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "required": [
+              "text",
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 12
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "recipe": {
+      "type": "object",
+      "properties": {
+        "left": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "right": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "result": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "left",
+        "right",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "lesson": {
+      "type": "object",
+      "properties": {
+        "grade": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "phase": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "difficulty": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "bloom": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "alts": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "rules": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "error": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "book": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "chapter": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "paragraph": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "pages": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 6000,
+          "pattern": "^(?:https://[^\\s]+)?$"
+        },
+        "extra": {
+          "type": "string",
+          "maxLength": 6000,
+          "pattern": "^(?:https://[^\\s]+)?$"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameter": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "values": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    "rule": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "feedback": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "answer",
+        "code",
+        "feedback"
+      ],
+      "additionalProperties": false
+    },
+    "question": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "type": {
+          "enum": [
+            "number",
+            "setting",
+            "choice",
+            "text",
+            "open"
+          ]
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "points": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "depends": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 0,
+          "maxItems": 24,
+          "uniqueItems": true
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 3
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rule"
+          },
+          "minItems": 0,
+          "maxItems": 12
+        },
+        "follow": {
+          "type": "boolean"
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1e+50
+        },
+        "relative": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "penalty": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "hintPenalty": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "difficulty": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "feedback": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "book": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "section": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "rubric": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 6000,
+          "pattern": "^(?:https://[^\\s]+)?$"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 12,
+          "uniqueItems": true
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 230000,
+          "pattern": "^(?:data:image/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+)?$"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "prompt",
+        "type",
+        "points",
+        "attempts",
+        "depends",
+        "hints",
+        "rules"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "number",
+                  "setting",
+                  "choice",
+                  "text"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "answer"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "choice"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options"
+            ],
+            "properties": {
+              "options": {
+                "minItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "open"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rubric"
+            ]
+          }
+        }
+      ]
+    },
+    "mechanism": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "success": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": {
+                "$ref": "#/$defs/identifier"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 6000,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "question",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "exercise": {
+      "type": "object",
+      "properties": {
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "order": {
+          "enum": [
+            "ordered",
+            "free"
+          ]
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/question"
+          },
+          "minItems": 1,
+          "maxItems": 24
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 230000,
+          "pattern": "^(?:data:image/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+)?$"
+        },
+        "mechanism": {
+          "$ref": "#/$defs/mechanism"
+        }
+      },
+      "required": [
+        "intro",
+        "order",
+        "parameters",
+        "questions"
+      ],
+      "additionalProperties": false
+    },
+    "stage": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "\\S"
+        },
+        "story": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "type": {
+          "enum": [
+            "dialogue",
+            "discover",
+            "sequence",
+            "place",
+            "number",
+            "timeline",
+            "match",
+            "assembly",
+            "choice",
+            "truth",
+            "decision",
+            "gap",
+            "cipher",
+            "graph",
+            "geo",
+            "lab",
+            "open",
+            "compound"
+          ]
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 6000
+          },
+          "minItems": 0,
+          "maxItems": 3
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "feedback": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "chapter": {
+          "$ref": "#/$defs/id"
+        },
+        "speaker": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "theme": {
+          "enum": [
+            "none",
+            "forest",
+            "night",
+            "coast"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 2,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "item": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "zone": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "item",
+              "zone"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 100
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 12,
+                  "maximum": 88
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "answer": {
+          "type": "number"
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "config": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "lesson": {
+          "$ref": "#/$defs/lesson"
+        },
+        "visual": {
+          "$ref": "#/$defs/visual"
+        },
+        "route": {
+          "$ref": "#/$defs/route"
+        },
+        "exercise": {
+          "$ref": "#/$defs/exercise"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "location",
+        "prompt",
+        "type",
+        "hints",
+        "attempts"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "discover"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "items",
+              "targets"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "sequence",
+                  "timeline"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "items"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "place",
+                  "match",
+                  "assembly"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "pairs"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "number"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "answer",
+              "tolerance"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "choice",
+                  "truth",
+                  "decision",
+                  "gap",
+                  "cipher",
+                  "graph",
+                  "geo",
+                  "lab",
+                  "open"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "config"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "compound"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "exercise"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
