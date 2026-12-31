@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0. See LICENSE or https://mozilla.org/MPL/2.0/. -->
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Isorropia Quest Engine</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="app-header"><div class="brand"><div class="mark">Q</div><div><h1>Isorropia Quest Engine</h1><p>Επεξεργαστής εκπαιδευτικών παιχνιδιών</p></div></div><div class="actions"><button class="primary" id="playSignal">Δοκίμασε 15 γρίφους</button><button id="editSignal">Πρότυπο 15 γρίφων</button><button id="editCompound" class="primary">Πρότυπο σύνθετης άσκησης</button><button id="playCompound">Παίξε τη σύνθετη άσκηση</button><button id="playCurrent" class="primary">Παίξε το έργο σου</button><button id="tryDemo" class="primary">Παίξε την περιπέτεια</button><button id="template">Πρότυπο περιπέτειας</button><button id="reports">Αναφορές καθηγητή</button><button id="new">Νέο έργο</button><button id="import">Εισαγωγή</button><input id="file" type="file" accept=".json,application/json" hidden><button id="save">Λήψη έργου</button><button id="export" class="primary">Εξαγωγή παιχνιδιού</button></div></header>
+<dialog id="playDemo"><button id="backStudio">Επιστροφή στο Studio</button><div id="demoHost"></div></dialog><main hidden id="analytics"><section class="panel">
+<h1>Αναφορές καθηγητή</h1>
+<p>Τα δεδομένα μένουν στον συγκεκριμένο browser. Χρησιμοποίησε κωδικούς αντί για ονόματα και κράτησε τα αρχικά αρχεία. Κάθε έκδοση παιχνιδιού εμφανίζεται χωριστά.</p>
+<div class="filters">
+<label>Τμήμα<input id="group" list="known" maxlength="40" value="Α1" placeholder="Α1"></label><datalist id="known"></datalist>
+<label>Μέγεθος τμήματος (προαιρετικό)<input type="number" min="1" max="999" id="roster" placeholder="π.χ. 8"></label><label>Παιχνίδι<select id="gameList"></select></label>
+<label>Μαθητής<select id="student"></select></label></div>
+<div class="filters"><button id="loadReports" class="primary">Εισαγωγή προόδου</button><input id="reportsFile" type="file" accept=".json,application/json" multiple hidden>
+<button id="excel">Excel</button><button id="printReport">Εκτύπωση / PDF</button><button class="danger" id="removeReports">Διαγραφή επιλογής</button></div>
+<p role="status" id="notice"></p><div id="results"></div></section></main>
+<main id="editor"><section class="project-bar"><label>Τίτλος παιχνιδιού<input id="title" maxlength="160"></label><label>Μάθημα<input id="subject" maxlength="120"></label><label>Γλώσσα<select id="language"><option value="el">Ελληνικά</option><option value="en">English (περιεχόμενο)</option></select></label><p id="status" role="status"></p></section>
+<div class="story-grid">
+<details open class="panel"><summary>Σενάριο</summary><div id="script-fields"></div></details>
+<details class="panel"><summary>Χαρακτήρες</summary><div id="cast"></div></details>
+<details class="panel"><summary>Κεφάλαια</summary><div id="chapters"></div></details>
+</div><div class="studio"><aside class="panel stages"><div class="panel-head"><h2>Αποστολές</h2><button id="add" class="primary">+ Νέα</button></div><ol id="stage-list"></ol><div class="reorder"><button id="up">↑ Πάνω</button><button id="down">↓ Κάτω</button><button id="remove" class="danger">Διαγραφή</button></div></aside>
+<section class="panel inspector"><div class="panel-head"><h2>Επεξεργασία αποστολής</h2><span id="stage-index"></span></div><div id="fields"></div></section>
+<section class="panel preview"><div class="panel-head"><h2>Προεπισκόπηση μαθητή</h2><button id="refresh">Ανανέωση προεπισκόπησης</button></div><div id="preview"></div></section></div></main>
+<footer>Ισορροπία · Πρωτότυπο v0.10.0 · Generic engine · MPL-2.0</footer>
+<script src="compound.js"></script><script src="engine.js"></script><script src="art.js"></script><script src="visual.js"></script><script src="explore.js"></script><script src="compound-player.js"></script><script src="player.js"></script><script src="export-style.js"></script><script src="story.js"></script><script src="adventure.js"></script><script src="visual-editor.js"></script><script src="compound-editor.js"></script><script src="editor.js"></script><script src="workbook.js"></script><script src="analytics.js"></script></body></html>
